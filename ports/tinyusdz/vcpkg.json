@@ -1,9 +1,10 @@
 {
   "name": "tinyusdz",
   "version-string": "v0.9.1",
+  "port-version": 1,
   "description": "Tiny USDZ/USD loader and writer library",
   "homepage": "https://github.com/lighttransport/tinyusdz",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "dependencies": [
     {
       "name": "vcpkg-cmake",

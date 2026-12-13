@@ -12,10 +12,17 @@ vcpkg_from_github(
     HEAD_REF main
 )
 
+# tinyusdz relies on <cstdint> arriving transitively, which GCC >= 13 no longer does.
+if(NOT VCPKG_TARGET_IS_WINDOWS OR VCPKG_TARGET_IS_MINGW)
+    set(VCPKG_C_FLAGS "${VCPKG_C_FLAGS}")   # vcpkg requires C and CXX flags to be set together
+    string(APPEND VCPKG_CXX_FLAGS " -include cstdint")
+endif()
+
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
         -DTINYUSDZ_BUILD_TESTS=OFF
+        -DTINYUSDZ_NO_WERROR=ON
         -DTINYUSDZ_BUILD_EXAMPLES=OFF
         -DTINYUSDZ_BUILD_BENCHMARKS=OFF
         -DTINYUSDZ_WITH_OPENSUBDIV=OFF

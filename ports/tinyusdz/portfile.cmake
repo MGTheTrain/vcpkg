@@ -15,6 +15,7 @@ vcpkg_from_github(
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
+        -DTINYUSDZ_NO_WERROR=ON
         -DTINYUSDZ_BUILD_TESTS=OFF
         -DTINYUSDZ_BUILD_EXAMPLES=OFF
         -DTINYUSDZ_BUILD_BENCHMARKS=OFF
