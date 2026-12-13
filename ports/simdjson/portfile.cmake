@@ -3,7 +3,7 @@ vcpkg_from_github(
     REPO simdjson/simdjson
     REF "v${VERSION}"
     HEAD_REF master
-    SHA512 4b0646ee27a7c190840e4024e8297d081c230dfa41fa906ef12c5fbb3b6917bb37300ff38991e15f978c26eb4ba2040922a30e588445132a7e3e123bf33cb20a
+    SHA512 af4355835d20475d82a44cbb011e16f2925676096129caab69a31e3d1f5ba8ff2bb80d6128a5b26490cc3b63665e0311a59d7c89cbb0139f62817ef8d6e9f0a2
 )
 
 vcpkg_check_features(
@@ -16,22 +16,30 @@ vcpkg_check_features(
         utf8-validation SIMDJSON_SKIPUTF8VALIDATION
 )
 
-string(COMPARE EQUAL "${VCPKG_LIBRARY_LINKAGE}" "static" SIMDJSON_BUILD_STATIC)
-
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
-        -DSIMDJSON_JUST_LIBRARY=ON
+        -DSIMDJSON_DEVELOPER_MODE=OFF
         -DSIMDJSON_SANITIZE_UNDEFINED=OFF
         -DSIMDJSON_SANITIZE=OFF
         -DSIMDJSON_SANITIZE_THREADS=OFF
-        -DSIMDJSON_BUILD_STATIC=${SIMDJSON_BUILD_STATIC}
         -DSIMDJSON_DEVELOPMENT_CHECKS=OFF
         -DSIMDJSON_VERBOSE_LOGGING=OFF
         ${FEATURE_OPTIONS}
 )
 
 vcpkg_cmake_install()
+
+if(VCPKG_TARGET_IS_WINDOWS AND VCPKG_LIBRARY_LINKAGE STREQUAL "dynamic")
+    set(SIMDJSON_HEADER "${CURRENT_PACKAGES_DIR}/include/simdjson.h")
+    file(READ "${SIMDJSON_HEADER}" SIMDJSON_HEADER_CONTENTS)
+    file(WRITE "${SIMDJSON_HEADER}"
+        "#ifndef SIMDJSON_USING_WINDOWS_DYNAMIC_LIBRARY\n"
+        "#define SIMDJSON_USING_WINDOWS_DYNAMIC_LIBRARY 1\n"
+        "#endif\n"
+        "${SIMDJSON_HEADER_CONTENTS}"
+    )
+endif()
 
 vcpkg_copy_pdbs()
 
@@ -41,4 +49,18 @@ vcpkg_fixup_pkgconfig()
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include" "${CURRENT_PACKAGES_DIR}/debug/share")
 
-vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE" "${SOURCE_PATH}/LICENSE-MIT")
+file(READ "${SOURCE_PATH}/src/to_chars.cpp" TO_CHARS_SOURCE)
+# Example: the Zmij notice starts with "/*!" and includes "Copyright (c) 2025 - present, Victor Zverovich".
+string(REGEX MATCH "/\\*![^*]*Zmij:[^*]*Copyright[^*]*\\*/" ZMIJ_NOTICE "${TO_CHARS_SOURCE}")
+if(NOT ZMIJ_NOTICE)
+    message(FATAL_ERROR "Could not find the Zmij notice in src/to_chars.cpp")
+endif()
+
+vcpkg_install_copyright(
+    COMMENT "${ZMIJ_NOTICE}"
+    FILE_LIST
+        "${SOURCE_PATH}/LICENSE"
+        "${SOURCE_PATH}/LICENSE-MIT"
+        "${SOURCE_PATH}/include/simdjson/nonstd/string_view.hpp"
+        "${SOURCE_PATH}/include/simdjson/internal/instruction_set.h"
+)

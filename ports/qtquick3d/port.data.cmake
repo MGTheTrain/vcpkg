@@ -1,3 +1,3 @@
-set(qtquick3d_HASH "9cffa9409b6bcf5939fedcfa3e2780ff5211176ccb883d8c1c3d17629ddd8b787be50ce55fc334156235ce7a0a3337e2f8f0f43f313299cf0ec83b783164baf1")
-set(qtquick3d_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtquick3d-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtquick3d-everywhere-src-6.10.2.tar.xz")
-set(qtquick3d_FILENAME "qtquick3d-everywhere-src-6.10.2.tar.xz")
+set(qtquick3d_HASH "e2944e9f1b2af51db84aa91e7623c482b651fb7fbea59da8c26a4ebd558d96092e9201c34f725e087f464c36211f51412e14e4b1fc0c2a8045a32dfe1740c311")
+set(qtquick3d_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtquick3d-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtquick3d-everywhere-src-6.12.1.tar.xz")
+set(qtquick3d_FILENAME "qtquick3d-everywhere-src-6.12.1.tar.xz")

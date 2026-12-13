@@ -2,12 +2,13 @@ vcpkg_download_distfile(ARCHIVE
     URLS "https://sourceware.org/pub/elfutils/${VERSION}/elfutils-${VERSION}.tar.bz2"
          "https://www.mirrorservice.org/sites/sourceware.org/pub/elfutils/${VERSION}/elfutils-${VERSION}.tar.bz2"
     FILENAME "elfutils-${VERSION}.tar.bz2"
-    SHA512 557e328e3de0d2a69d09c15a9333f705f3233584e2c6a7d3ce855d06a12dc129e69168d6be64082803630397bd64e1660a8b5324d4f162d17922e10ddb367d76
+    SHA512 66287a189cf939216e87781e3376908f5ac7ae0c1ba9f20424bbcf1696257475de736b01727ca3d1eba5c57197e141c6e46633546dd3aac30b7faed9b40f0782
 )
 
 vcpkg_extract_source_archive(SOURCE_PATH
     ARCHIVE "${ARCHIVE}"
     PATCHES
+        crc32.diff
         disable-werror.diff
         link-libs.diff
         rpath-link.diff
@@ -29,6 +30,12 @@ else()
     list(APPEND options "--enable-libdebuginfod=no")
 endif()
 
+if("stackprof" IN_LIST FEATURES)
+    list(APPEND options "--enable-stackprof=yes")
+else()
+    list(APPEND options "--enable-stackprof=no")
+endif()
+
 if("nls" IN_LIST FEATURES)
     vcpkg_add_to_path(PREPEND "${CURRENT_HOST_INSTALLED_DIR}/tools/gettext/bin")
 else()
@@ -42,6 +49,8 @@ vcpkg_make_configure(
     OPTIONS
         ${options}
         --enable-debuginfod=no
+        ac_cv_header_perfmon_pfmlib_perf_event_h=no
+        ac_cv_lib_pfm_pfm_get_os_event_encoding=no
         --with-bzlib
         --with-lzma
         --with-zlib
@@ -77,7 +86,7 @@ if("libdebuginfod" IN_LIST FEATURES)
     vcpkg_replace_string("${CURRENT_PACKAGES_DIR}/etc/profile.d/debuginfod.sh" "${CURRENT_INSTALLED_DIR}" "`dirname $0`/../..")
     vcpkg_replace_string("${CURRENT_PACKAGES_DIR}/etc/profile.d/debuginfod.csh" "${CURRENT_INSTALLED_DIR}" "`dirname $0`/../..")
 endif()
- 
+
 vcpkg_install_copyright(
     COMMENT [[
 The libraries are subject to LGPL-3.0-or-later OR GPL-2.0-or-later (cf. COPYING-LGPLV3, COPYING-GPLV2).

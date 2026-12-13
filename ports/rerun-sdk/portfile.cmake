@@ -3,7 +3,7 @@ vcpkg_download_distfile(
     ARCHIVE
     URLS "https://github.com/rerun-io/rerun/releases/download/${VERSION}/rerun_cpp_sdk.zip"
     FILENAME "rerun_cpp_sdk_${VERSION}.zip"
-    SHA512 4dafb7f7731bf8f7344dcac09f4ca7a367516c63af163e3b358ff0e686218f57685e535328f15f1d5897e208177fc17dcd2b1d5dfd4eaeeb4ecb45a4487fc105
+    SHA512 5b00d4605faa65a6d254ecc0c9a9b6d7b825ce6702118879e350e4a238d029ae98aa6e5a456dd1d837c0b0e1b69c6c3531cb86db9eb4eb6a65b2c9d752476378
 )
 
 # Workaround: The distributed SDK contains a prebuilt rerun_c that is built in Release mode.  On Windows, this means
@@ -46,9 +46,18 @@ vcpkg_replace_string(
     "\${CMAKE_CURRENT_LIST_DIR}/../../lib/${LIBRERUN_C_FILE}"
 )
 
-vcpkg_install_copyright(FILE_LIST
-    "${SOURCE_PATH}/LICENSE-MIT"
-    "${SOURCE_PATH}/LICENSE-APACHE"
+# The upstream install rule globs every header in the source tree, which sweeps in a vendored copy of cxxopts that no
+# part of rerun-sdk includes.  Upstream considers it accidental (see rerun-io/rerun#5133).  Remove the unused, vendored
+# third-party libraries since they provide no functional benefit.
+file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/include/rerun/third_party")
+
+# rerun_c is prebuilt and statically links a large Rust dependency tree, whose licenses upstream ships in
+# THIRD_PARTY_NOTICES.md.
+vcpkg_install_copyright(
+    FILE_LIST
+        "${SOURCE_PATH}/LICENSE-MIT"
+        "${SOURCE_PATH}/LICENSE-APACHE"
+        "${SOURCE_PATH}/THIRD_PARTY_NOTICES.md"
 )
 
 file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")

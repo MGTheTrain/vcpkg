@@ -3,23 +3,25 @@ include("${CMAKE_CURRENT_LIST_DIR}/skia-functions.cmake")
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO google/skia
-    REF "50841da4a7b7064b3cea8a851e60ef921c87a103"
-    SHA512 ea9ebab3baf3f50277bd1406b6b5cd28df75fe9fa6586f6022cb08f229fc86bedd84192564f0d3b9a6013cda8e92874c070bf1fef9f3ed2d6a7433a0d713d6af
+    REF e7c90ecca9444fe09598f1630ab7cee2c0ee027a
+    SHA512 f52286fcac1d1b2b45046d7df72cee384b664f0b512c4b4a76bca743747f2113fef6991059b4e71ad804d0209103003ba0f01aa90afac786de20a52e8484018d
     PATCHES
-        # disable-dev-test.patch
-        bentleyottmann-build.patch
-        graphite.patch
-        vulkan-headers.patch
-        pdfsubsetfont-uwp.diff
-        skparagraph-dllexport.patch
-        use-pkgconfig-to-find-gl.patch
-        dont-use-response-file.patch
-        fix-bsd.patch
-        allow-disabling-lib-dl.patch
-        always-build-pathops.patch
-        skstrendswith-dllexport.patch
-        dawn.patch
-        skcms-dllexport.patch
+        001-bentleyottmann-build.patch
+        002-graphite.patch
+        003-vulkan-headers.patch
+        004-pdfsubsetfont-uwp.patch
+        005-skparagraph-dllexport.patch
+        006-use-pkgconfig-to-find-gl.patch
+        007-dont-use-response-file.patch
+        008-fix-bsd.patch
+        009-allow-disabling-lib-dl.patch
+        010-always-build-pathops.patch
+        011-skstrendswith-dllexport.patch
+        012-dawn.patch
+        013-skcms-dllexport.patch
+
+        # Used in src/gpu/ganesh/d3d/GrD3DBackendSurface.cpp:118, next time we update skia port, check if this patch is still needed
+        014-fix-direct3d.patch
 )
 
 # De-vendor
@@ -28,54 +30,59 @@ file(REMOVE_RECURSE "${SOURCE_PATH}/third_party/dawn")
 
 # these following aren't available in vcpkg
 # to update, visit the DEPS file in Skia's root directory
-declare_external_from_git(d3d12allocator
-    URL "https://github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator.git"
+declare_external_from_source(d3d12allocator
+    REPO "GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator"
     REF "169895d529dfce00390a20e69c2f516066fe7a3b"
+    SHA512 cd4bf4b22c9a26fcc81587bb7ea6394a9a64bfe625235d54680fe936309fc702ab2098dcb5ded7a83a7e8acff578a68239d6537df88bd59a88e137c14482ee42
     LICENSE_FILE LICENSE.txt
 )
-declare_external_from_git(dng_sdk
+declare_external_from_source(dng_sdk
     URL "https://android.googlesource.com/platform/external/dng_sdk.git"
     REF "dbe0a676450d9b8c71bf00688bb306409b779e90"
     LICENSE_FILE LICENSE
 )
-declare_external_from_git(jinja2
+declare_external_from_source(jinja2
     URL "https://chromium.googlesource.com/chromium/src/third_party/jinja2"
     REF "c3027d884967773057bf74b957e3fea87e5df4d7"
     LICENSE_FILE LICENSE.rst
 )
-declare_external_from_git(markupsafe
+declare_external_from_source(markupsafe
     URL "https://chromium.googlesource.com/chromium/src/third_party/markupsafe"
     REF "4256084ae14175d38a3ff7d739dca83ae49ccec6"
     LICENSE_FILE LICENSE
 )
-declare_external_from_git(partition_alloc
+declare_external_from_source(partition_alloc
     URL "https://chromium.googlesource.com/chromium/src/base/allocator/partition_allocator.git"
-    REF "ce13777cb731e0a60c606d1741091fd11a0574d7"
+    REF "b8c0688f577c1bbce6c2c1ce4753cd685ca0f634"
     LICENSE_FILE LICENSE
 )
-declare_external_from_git(piex
+declare_external_from_source(piex
     URL "https://android.googlesource.com/platform/external/piex.git"
     REF "bb217acdca1cc0c16b704669dd6f91a1b509c406"
     LICENSE_FILE LICENSE
 )
-declare_external_from_git(spirv-cross
-    URL "https://github.com/KhronosGroup/SPIRV-Cross"
+declare_external_from_source(spirv-cross
+    REPO "KhronosGroup/SPIRV-Cross"
     REF "b8fcf307f1f347089e3c46eb4451d27f32ebc8d3"
+    SHA512 2aab4de5a02cfe7fce53e955ee4be6447c402b45498bc0a0bb43bf035eea0f648c358d5f5f208da309f1a18f26193a066adfbd342a1c48bea41574e9cb199776
     LICENSE_FILE LICENSE
 )
-declare_external_from_git(spirv-headers
-    URL "https://github.com/KhronosGroup/SPIRV-Headers.git"
-    REF "f31ca173eff866369e54d35e53375fadbabd58f4"
+declare_external_from_source(spirv-headers
+    REPO "KhronosGroup/SPIRV-Headers"
+    REF "6dd7ba990830f7c15ac1345ff3b43ef6ffdad216"
+    SHA512 4f6ae3af7e75e8a9d045024aac378395d08f42a8fe3c2a35142c23a40e3e5f4d6fdc46c537251d6174ee89581daf1ad63746c3c48a7a9d2a690271e6d94f08fc
     LICENSE_FILE LICENSE
 )
-declare_external_from_git(spirv-tools
-    URL "https://github.com/KhronosGroup/SPIRV-Tools.git"
-    REF "f139c64525c7c449c83d299a9fda4e1657bf37ab"
+declare_external_from_source(spirv-tools
+    REPO "KhronosGroup/SPIRV-Tools"
+    REF "2d14d2e76aa7de72404b17078eda15c20a6a0389"
+    SHA512 dfca6dba8b5e2ad37df314e77be66f4cd1d01cebfee36973c39dbf81e07f6655dd32ca36f8f8c5e4d4dea09b386acb440cf7d2c8c62e3cbb373a04279ca707c5
     LICENSE_FILE LICENSE
 )
-declare_external_from_git(wuffs
-    URL "https://github.com/google/wuffs-mirror-release-c.git"
+declare_external_from_source(wuffs
+    REPO "google/wuffs-mirror-release-c"
     REF "e3f919ccfe3ef542cfc983a82146070258fb57f8"
+    SHA512 c64ad40aa60e833a183d67e473a006827513a09e651c9b787aec9e1ade0983d4b1adf0179bcdd340f74e62ae549471c6b7fe1818a10055c02346f685a228a5cd
     LICENSE_FILE LICENSE
 )
 
@@ -87,7 +94,7 @@ declare_external_from_pkgconfig(gl)
 declare_external_from_pkgconfig(harfbuzz MODULES harfbuzz harfbuzz-subset)
 declare_external_from_pkgconfig(icu MODULES icu-uc)
 declare_external_from_pkgconfig(libavif)
-declare_external_from_pkgconfig(libjpeg PATH "third_party/libjpeg-turbo" MODULES libturbojpeg libjpeg)
+declare_external_from_pkgconfig(libjpeg PATH "third_party/libjpeg-turbo" MODULES libjpeg)
 declare_external_from_pkgconfig(libpng)
 declare_external_from_pkgconfig(libwebp MODULES libwebpdecoder libwebpdemux libwebpmux libwebp)
 declare_external_from_pkgconfig(zlib)

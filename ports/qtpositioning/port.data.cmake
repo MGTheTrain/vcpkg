@@ -1,3 +1,3 @@
-set(qtpositioning_HASH "51cfcf50989508da13e2bb96293b866c72d4d26e2b702fae41fd5201738af8b96e17393fdec2668f3f217ef83257f2fbce0d33f53cea81ef980601c74991229e")
-set(qtpositioning_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtpositioning-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtpositioning-everywhere-src-6.10.2.tar.xz")
-set(qtpositioning_FILENAME "qtpositioning-everywhere-src-6.10.2.tar.xz")
+set(qtpositioning_HASH "7f2031292f00fbe90483771f5ff9a2e638422ecbc70ff961366e1e3530ef436f2511aa44e6567594daefd7e9df1f239b2e962e0566968d1c19965db97486590a")
+set(qtpositioning_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtpositioning-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtpositioning-everywhere-src-6.12.1.tar.xz")
+set(qtpositioning_FILENAME "qtpositioning-everywhere-src-6.12.1.tar.xz")

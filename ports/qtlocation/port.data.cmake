@@ -1,3 +1,3 @@
-set(qtlocation_HASH "efb9dd495c00fef16e8acfe50b47d703f7e371573f9a05c8ecf7972aa2cb3024349ab4583e72f4185543706e07444bca66000680f82e0ce0ec8b6b315dfe0970")
-set(qtlocation_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtlocation-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtlocation-everywhere-src-6.10.2.tar.xz")
-set(qtlocation_FILENAME "qtlocation-everywhere-src-6.10.2.tar.xz")
+set(qtlocation_HASH "3dbb5665175b7fd8c814e3791b1e41d9a896e9e38b84eeaba960c9175db70d16ee28d4b9cd89e6e9e75517815e069e56a771bb6d72a6847800a9ccdf8aecc78a")
+set(qtlocation_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtlocation-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtlocation-everywhere-src-6.12.1.tar.xz")
+set(qtlocation_FILENAME "qtlocation-everywhere-src-6.12.1.tar.xz")

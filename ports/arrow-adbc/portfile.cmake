@@ -2,14 +2,13 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO apache/arrow-adbc
     REF apache-arrow-adbc-${VERSION}
-    SHA512 59cccbeeefa295d69cacfa8851b621376106aca57ebd94291523fcca314c0bd10c1d296801d1eacce9edddd46a8c87deaf3d8367e32ba5fd5b322b34c6af8625
+    SHA512 f788693e75f7e1b56f177075b12bab798e070257c1a2c05ef1bbb012d49980cfcebca2e54b13b81825e995e5e5b33783d8729f6e0a196b518ed4ac4cf08d3c7c
     HEAD_REF main
     PATCHES
-        fix_static_build.patch
-        fix_windows_build.patch
-        unvendor.patch
+        fmt-format.patch # https://github.com/apache/arrow-adbc/pull/4626
 )
-file(REMOVE_RECURSE "${SOURCE_PATH}/c/vendor")
+file(REMOVE_RECURSE "${SOURCE_PATH}/c/vendor/fmt")
+file(REMOVE_RECURSE "${SOURCE_PATH}/c/vendor/nanoarrow")
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
@@ -36,6 +35,13 @@ vcpkg_cmake_configure(
 )
 
 vcpkg_cmake_install()
+if(VCPKG_LIBRARY_LINKAGE STREQUAL "static")
+    vcpkg_cmake_config_fixup(
+        PACKAGE_NAME AdbcDriverCommon
+        CONFIG_PATH lib/cmake/AdbcDriverCommon
+        DO_NOT_DELETE_PARENT_CONFIG_PATH
+    )
+endif()
 vcpkg_cmake_config_fixup(
     PACKAGE_NAME AdbcDriverManager
     CONFIG_PATH lib/cmake/AdbcDriverManager

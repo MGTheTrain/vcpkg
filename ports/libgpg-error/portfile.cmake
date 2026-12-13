@@ -4,7 +4,7 @@ vcpkg_download_distfile(tarball
         "https://mirrors.dotsrc.org/gcrypt/libgpg-error/libgpg-error-${VERSION}.tar.bz2"
         "https://www.mirrorservice.org/sites/ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-${VERSION}.tar.bz2"
     FILENAME "libgpg-error-${VERSION}.tar.bz2"
-    SHA512 86a2b4f94928e88aab23c84e0febb702453617edf3cddf45d0ed9ea817007085a6d132214fd2c855d816ec296514401157e89dab2790aea1edf5c376ea7e1f56
+    SHA512 4af42ce0f63883cb3ce235562d9a360ed71528473ff2ae6efddffe61ee4cbb7954c55909b4b770243971b9e3eef8eed363fcd326320a929b6fc447baa61375e4
 )
 vcpkg_extract_source_archive(
     SOURCE_PATH
@@ -44,7 +44,7 @@ vcpkg_make_configure(
 )
 
 vcpkg_make_install()
-vcpkg_fixup_pkgconfig() 
+vcpkg_fixup_pkgconfig()
 vcpkg_copy_pdbs()
 
 if(NOT VCPKG_CROSSCOMPILING)
@@ -62,4 +62,7 @@ if(NOT "nls" IN_LIST FEATURES)
     file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/share/${PORT}/locale")
 endif()
 
-vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/COPYING.LIB")
+vcpkg_install_copyright(FILE_LIST
+    "${SOURCE_PATH}/COPYING"
+    "${SOURCE_PATH}/COPYING.LIB"
+)

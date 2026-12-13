@@ -1,3 +1,3 @@
-set(qtwebchannel_HASH "8af8367e89cd09f58625f34c3b4f3fa885fc82b2f6b2c5fcb5347199b65868012afe1c87006a5367fee669d97ba44e07705c3ada12bc34c72e0455ceca65c4b1")
-set(qtwebchannel_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtwebchannel-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtwebchannel-everywhere-src-6.10.2.tar.xz")
-set(qtwebchannel_FILENAME "qtwebchannel-everywhere-src-6.10.2.tar.xz")
+set(qtwebchannel_HASH "f68e601f69a26776230501f9b1bf9b19275fdaabd3589e85b7ba5510cdf81184d37e90ddb0cc06831537285b3ab058ed65e776d47b42a4708221e9dd4f0408d9")
+set(qtwebchannel_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtwebchannel-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtwebchannel-everywhere-src-6.12.1.tar.xz")
+set(qtwebchannel_FILENAME "qtwebchannel-everywhere-src-6.12.1.tar.xz")

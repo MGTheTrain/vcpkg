@@ -1,3 +1,3 @@
-set(qtquickeffectmaker_HASH "433e86a62707f07d0333fa77fc2bcd1e6b8c248c1e2a424fa34b96713671c351f8433e73a90ef4d0f78673f0679e482650bee1f10ddecb9cb74c7b73b64d8c85")
-set(qtquickeffectmaker_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtquickeffectmaker-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtquickeffectmaker-everywhere-src-6.10.2.tar.xz")
-set(qtquickeffectmaker_FILENAME "qtquickeffectmaker-everywhere-src-6.10.2.tar.xz")
+set(qtquickeffectmaker_HASH "6be1df9c4ebef5188582c8a943f4ce650db596836f29bc09dd913938faf6d564684cbdaf2d28529caaf2e67be002b7a07f9e308e84fcb04ab4ca0c11eb303883")
+set(qtquickeffectmaker_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtquickeffectmaker-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtquickeffectmaker-everywhere-src-6.12.1.tar.xz")
+set(qtquickeffectmaker_FILENAME "qtquickeffectmaker-everywhere-src-6.12.1.tar.xz")

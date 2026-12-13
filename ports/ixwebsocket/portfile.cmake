@@ -4,16 +4,19 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO machinezone/IXWebSocket
     REF "v${VERSION}"
-    SHA512 de43c240282e34b905444f84eb5825f55e6f4d68dc9c3937318233a3916d1bb6934fb5bbbe9485c6e181e14c968189559b6837447d8f66ccd73d24634f7749d1
+    SHA512 e4b25527397da6cab6f92568bc09263e25dda0f18e219443503eed9cf5b03ca52256f09bc1ca98c7c305b8933a8ab55f93d4a170e94d8911a5c280f3fe8a5c72
 )
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
+        zlib      USE_ZLIB
         openssl   USE_OPEN_SSL
         mbedtls   USE_MBED_TLS
         sectransp USE_SECURE_TRANSPORT
 )
 
+# Compression does not select a TLS backend.
+list(REMOVE_ITEM FEATURES "zlib")
 string(COMPARE NOTEQUAL "${FEATURES}" "core" USE_TLS)
 
 list(REMOVE_ITEM FEATURES "ssl")

@@ -1,17 +1,22 @@
 set(SCRIPT_PATH "${CURRENT_INSTALLED_DIR}/share/qtbase")
 include("${SCRIPT_PATH}/qt_install_submodule.cmake")
 
-set(${PORT}_PATCHES 
+set(${PORT}_PATCHES
       "clang-cl.patch"
       "cross-build.diff"
       "disable-host-pkgconfig.diff"
-      "osx-sdk-info.diff"
+      #"osx-sdk-info.diff"
       "pdf-system-libjpeg.diff"
       "pdf-system-libpng.diff"
-      "pkg-config.diff"
+      "pdf-system-abseil.diff"
+      "pkg-config-sorted-libs.diff"
+      #"pkg-config.diff"
       "rpath.diff"
       "include-dir-order.diff"
-      "allow-msvc-145.diff"
+      "node-wrapper-diagnostics.diff"
+      "dav1d-msvc-stdatomic.patch" # https://github.com/videolan/dav1d/commit/a34e0685b9111b9eb1d7835ea7bea5b425dced73
+      "cookie-store-projection.patch" # Call unique_ptr::operator* instead of taking its address (MSVC 19.52).
+      "msvc-pack-shadowing.patch" # Rename lambda parameter packs that shadow an enclosing pack (MSVC 19.52 C3528).
 )
 
 set(qtwebengine_target "${VCPKG_TARGET_TRIPLET}-${VCPKG_CMAKE_SYSTEM_NAME}")
@@ -71,10 +76,14 @@ if(VCPKG_TARGET_IS_WINDOWS)
     list(APPEND FEATURE_OPTIONS "-DQT_FEATURE_static_runtime=${static_runtime}")
 endif()
 
+if(VCPKG_TARGET_IS_LINUX AND "pdf" IN_LIST FEATURES)
+    list(APPEND FEATURE_OPTIONS "-DFEATURE_webengine_system_abseil=ON")
+endif()
+
 # webengine-extensions
 # webengine-printing-and-pdf
 # webengine-pepper-plugins
-set(deactivated_features   webengine_webrtc_pipewire)
+set(deactivated_features   webengine_rust_build webengine_webrtc_pipewire)
 foreach(_feat IN LISTS deactivated_features)
     list(APPEND FEATURE_OPTIONS "-DFEATURE_${_feat}=OFF")
 endforeach()
@@ -92,7 +101,7 @@ if(NOT VCPKG_TARGET_IS_WINDOWS)
     if(NOT VCPKG_TARGET_IS_IOS AND NOT VCPKG_TARGET_IS_OSX)
         list(APPEND system_libs icu)
     endif()
-    if("pdfium" IN_LIST FEATURES)
+    if("pdf" IN_LIST FEATURES)
         list(APPEND system_libs lcms2 libopenjpeg2)
     endif()
     if("webengine" IN_LIST FEATURES)
@@ -203,6 +212,19 @@ set(qt_qmldir ${QT6_DIRECTORY_PREFIX}qml)
 qt_download_submodule(PATCHES ${${PORT}_PATCHES})
 if(QT_UPDATE_VERSION)
     return()
+endif()
+
+if(VCPKG_TARGET_IS_LINUX AND "pdf" IN_LIST FEATURES)
+    # Devendor bundled abseil: replace the bundled absl/ directory with a
+    # symlink to the vcpkg-installed headers.  This guarantees that every
+    # #include path — both explicit "third_party/abseil-cpp/absl/..."
+    # (via -I <chromium_root>) and internal "absl/..." (via -isystem
+    # <prefix>/include) — resolves to the same installed files, preventing
+    # API mismatches between the old bundled and new vcpkg-installed version.
+    set(_chromium_absl "${SOURCE_PATH}/src/3rdparty/chromium/third_party/abseil-cpp")
+    file(REMOVE_RECURSE "${_chromium_absl}/absl")
+    file(CREATE_LINK "${CURRENT_INSTALLED_DIR}/include/absl" "${_chromium_absl}/absl" SYMBOLIC)
+    unset(_chromium_absl)
 endif()
 
 qt_cmake_configure(

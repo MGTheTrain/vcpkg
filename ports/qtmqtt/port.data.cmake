@@ -1,3 +1,3 @@
-set(qtmqtt_HASH "f3be86dfe244608f80b647337109a4d780bc3d8e5fab433bf7bb10df6b73427de1ebcf7b2b6f8e728b242c23e3dcbe26fc8f6c032e5462845e234ff16c866810")
-set(qtmqtt_URL "https://github.com/qt/qtmqtt/archive/v6.10.2.tar.gz")
-set(qtmqtt_FILENAME "qt-qtmqtt-v6.10.2.tar.gz")
+set(qtmqtt_HASH "9aa7fae25c3f415902f45f32874f743b01764299252352ac7a34419aaf69e5ae08c23d467378e245103e536a9b48c39f947a9ef79f6df4119239d043287b842c")
+set(qtmqtt_URL "https://github.com/qt/qtmqtt/archive/v6.12.1.tar.gz")
+set(qtmqtt_FILENAME "qt-qtmqtt-v6.12.1.tar.gz")

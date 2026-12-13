@@ -1,3 +1,3 @@
-set(qtmultimedia_HASH "3946953ad1690972f690c30b6c8be7070f1e95241e4ac5d29db86c18eed3eeab7bca281235c7797bb029af3e33ba077976e06454ba942d170de57a90c80a1207")
-set(qtmultimedia_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtmultimedia-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtmultimedia-everywhere-src-6.10.2.tar.xz")
-set(qtmultimedia_FILENAME "qtmultimedia-everywhere-src-6.10.2.tar.xz")
+set(qtmultimedia_HASH "20b05ba1de7659b44d349692cafa3fba87458c42bf3de59cff3a0529cfebfc9c6bb224e9e6d455ca59f2fbd955f7bd79d6d8fa34ce9234b54c14262c8c8edf8d")
+set(qtmultimedia_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtmultimedia-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtmultimedia-everywhere-src-6.12.1.tar.xz")
+set(qtmultimedia_FILENAME "qtmultimedia-everywhere-src-6.12.1.tar.xz")

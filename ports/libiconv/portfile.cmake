@@ -24,7 +24,7 @@ vcpkg_download_distfile(ARCHIVE
          "https://ftp.gnu.org/gnu/libiconv/libiconv-${VERSION}.tar.gz"
          "https://www.mirrorservice.org/sites/ftp.gnu.org/gnu/libiconv/libiconv-${VERSION}.tar.gz"
     FILENAME "libiconv-${VERSION}.tar.gz"
-    SHA512 a55eb3b7b785a78ab8918db8af541c9e11deb5ff4f89d54483287711ed797d87848ce0eafffa7ce26d9a7adb4b5a9891cb484f94bd4f51d3ce97a6a47b4c719a
+    SHA512 6e737df70a7f75791bb2425078488a2a630d9deb705821326e106b935114d750ba3cb14e294e29a76c306fb3b5424ae41f4adf63060674130e67bc01b12be531
 )
 vcpkg_extract_source_archive(SOURCE_PATH
     ARCHIVE "${ARCHIVE}"
@@ -32,25 +32,32 @@ vcpkg_extract_source_archive(SOURCE_PATH
     PATCHES
         0002-Config-for-MSVC.patch
         0003-Add-export.patch
-        0004-ModuleFileName.patch
 )
+
+# When targeting *some* MinGW toolchains, the quotes around the version string passed to windres
+# on the command line get eaten by some level of shell interpolation which breaks the resource
+# files, so we patch the version directly into the resource files ourselves.
+vcpkg_replace_string("${SOURCE_PATH}/windows/iconv.rc" "PACKAGE_VERSION_STRING" "\"${VERSION}\"")
+vcpkg_replace_string("${SOURCE_PATH}/windows/libiconv.rc" "PACKAGE_VERSION_STRING" "\"${VERSION}\"")
+
+# cvtres is called without -machine and emits an x64 object for other targets.
+vcpkg_replace_string("${SOURCE_PATH}/lib/Makefile.in" "cvtres -out:" "cvtres -machine:${VCPKG_TARGET_ARCHITECTURE} -out:")
+vcpkg_replace_string("${SOURCE_PATH}/src/Makefile.in" "cvtres -out:" "cvtres -machine:${VCPKG_TARGET_ARCHITECTURE} -out:")
 
 vcpkg_list(SET OPTIONS)
 if (NOT VCPKG_TARGET_IS_ANDROID)
     vcpkg_list(APPEND OPTIONS --enable-relocatable)
 endif()
 
-vcpkg_configure_make(
+vcpkg_make_configure(
     SOURCE_PATH "${SOURCE_PATH}"
-    DETERMINE_BUILD_TRIPLET
-    USE_WRAPPERS
     OPTIONS
         --enable-extra-encodings
         --without-libiconv-prefix
-        --without-libintl-prefix
+        --disable-nls
         ${OPTIONS}
 )
-vcpkg_install_make()
+vcpkg_make_install()
 
 vcpkg_copy_pdbs()
 vcpkg_copy_tool_dependencies("${CURRENT_PACKAGES_DIR}/tools/${PORT}/bin")

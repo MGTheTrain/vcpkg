@@ -1,9 +1,9 @@
-vcpkg_from_gitlab(
+vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
-    GITLAB_URL https://gitlab.dkrz.de
-    REPO k202009/libaec
+    REPO Deutsches-Klimarechenzentrum/libaec
     REF "v${VERSION}"
-    SHA512 c1023328895b5dfdd1831d9edeeaaafe2b3083cdf42a1b76358319b7afd552e1eeb389e8d2668eb2d5f43a07542ade1914a4db1b9095b3d901559826a9c91eba
+    SHA512 c3e49f2bb1210871f70617297177e093d9026289a23beedc01da4ebeba97e690daa075111538ad3399b59bf0e160f542e4794a2dad7f8a49e5cef16bc2524f97
+    HEAD_REF main
 )
 
 string(COMPARE EQUAL "${VCPKG_LIBRARY_LINKAGE}" "static" BUILD_STATIC)
@@ -11,6 +11,7 @@ string(COMPARE EQUAL "${VCPKG_LIBRARY_LINKAGE}" "static" BUILD_STATIC)
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
+        -DBUILD_TESTING=OFF
         -DBUILD_STATIC_LIBS=${BUILD_STATIC}
         -Dlibaec_INSTALL_CMAKEDIR=share/${PORT}
 )

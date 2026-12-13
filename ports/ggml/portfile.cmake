@@ -1,15 +1,19 @@
+# These 32-bit architectures have no built-in manifest platform identifier.
+if("vulkan" IN_LIST FEATURES AND VCPKG_TARGET_ARCHITECTURE MATCHES "^(armv7k|arm64_32|riscv32|loongarch32)$")
+    message(FATAL_ERROR "ggml[vulkan] requires a 64-bit target.")
+endif()
+
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO ggml-org/ggml
-    REF 55bc9320a4aae82af18e23eefd5de319a755d7b9
-    SHA512 9433c9c258bbbfa817051f2ba2a8c8f166ee885c953d3ee27198890d4af8366fdee11ba55514b8b8414c836615e56eceaa98f33a01ecf51846338bc60d34263b
+    REF v${VERSION}
+    SHA512 39a1c100b138ad34c4a7b2b38a3ca5e68877072555b5b663693b53aa10a4abc2889625143d16ada24cb5f8b69ccafa377aa8f7b0b443725c782d46f4a690631b
     HEAD_REF master
     PATCHES
         cmake-config.diff
         pkgconfig.diff
         relax-link-options.diff
         vulkan-shaders-gen.diff
-        fix-dequant_funcs.diff
 )
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
@@ -69,11 +73,21 @@ vcpkg_cmake_configure(
     OPTIONS
         -DGGML_STATIC=${GGML_STATIC}
         -DGGML_CCACHE=OFF
+        -DGGML_OPENCL_ADRENO_BIN_KERNELS_FETCH=OFF
         -DGGML_BUILD_NUMBER=1
         -DGGML_BUILD_TESTS=OFF
         -DGGML_BUILD_EXAMPLES=OFF
         -DGGML_HIP=OFF
         -DGGML_SYCL=OFF
+        -DGGML_CUDA_NCCL=OFF
+        -DGGML_NATIVE=OFF
+        -DGGML_AVX=OFF
+        -DGGML_AVX2=OFF
+        -DGGML_AVX512=OFF
+        -DGGML_BMI2=OFF
+        -DGGML_FMA=OFF
+        -DGGML_F16C=OFF
+        -DGGML_SSE42=OFF
         ${FEATURE_OPTIONS}
     MAYBE_UNUSED_VARIABLES
         PKG_CONFIG_EXECUTABLE

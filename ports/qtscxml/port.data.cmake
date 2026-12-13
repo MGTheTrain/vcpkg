@@ -1,3 +1,3 @@
-set(qtscxml_HASH "e29120433eb5848b115fe6715e05b090202fa62f943447697bb9f520bd72f68e73e01461be6a81dfde792ea8a13b95655c1ff1f781c3b76039bbfb535fea436b")
-set(qtscxml_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtscxml-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtscxml-everywhere-src-6.10.2.tar.xz")
-set(qtscxml_FILENAME "qtscxml-everywhere-src-6.10.2.tar.xz")
+set(qtscxml_HASH "8423f3239c62c5b7ed1edaef352e39717311b19098703032b32842694aa92152a507d97dd2227182db595832df863c51a108a4c55ac2ea792f95354818e1bb96")
+set(qtscxml_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtscxml-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtscxml-everywhere-src-6.12.1.tar.xz")
+set(qtscxml_FILENAME "qtscxml-everywhere-src-6.12.1.tar.xz")

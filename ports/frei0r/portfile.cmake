@@ -2,21 +2,18 @@
 # hence they don't have import libs
 set(VCPKG_POLICY_DLLS_WITHOUT_LIBS enabled)
 
-vcpkg_download_distfile(FIX_UPSTREAM_PR_252
-    URLS https://github.com/dyne/frei0r/pull/252.patch?full_index=1
-    SHA512 bdf8c6e64d73495a843c76d08204217002f1108363674633a70574ba05f0f33efafc567b73f604c7c76fd9a9614a64ccadd62c3709454b52efbb8b8d61055532
-    FILENAME fix-sleid0r-symbol-export.patch
-)
-
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO dyne/frei0r
     REF "v${VERSION}"
-    SHA512 81831ede1d76d0ad8811f6b8116eb71a74e5af47a3249954f2c6f327e71e618d92c31f19566963bd9952363b22c5a6606df3ef8592f97c3bb1cd8ed9abe94c14
+    SHA512 23b5caf50a041764d7c3f21cff31d1c424ef4bcec66108848500c74c8e556187501662092f12a223abe4641512e821db3a119689c5249cf97e6624c2dc09d24e
     HEAD_REF master
     PATCHES
-        "${FIX_UPSTREAM_PR_252}"
-        install-dlls-to-bin.diff
+        001-fix-defs.patch
+        002-install-dlls-to-bin.patch
+        m_pi.patch
+        optional-opengl.patch
+        use-system-stb.patch
 )
 
 vcpkg_check_features(
@@ -24,13 +21,16 @@ vcpkg_check_features(
     INVERTED_FEATURES
         cairo   WITHOUT_CAIRO
         opencv  WITHOUT_OPENCV
+        opengl  WITHOUT_OPENGL
 )
 
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS
-      ${FEATURE_OPTIONS}
-      -DWITHOUT_GAVL=ON
+        "-DFREI0R_VERSION=${VERSION}"
+        -DBUILD_TESTING=OFF
+        -DWITHOUT_GAVL=ON
+        ${FEATURE_OPTIONS}
 )
 
 vcpkg_cmake_install()
@@ -40,4 +40,16 @@ vcpkg_fixup_pkgconfig()
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
 
-vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/COPYING")
+set(copyright_files
+    "${SOURCE_PATH}/COPYING"
+    "${SOURCE_PATH}/src/filter/3dperspective/3dperspective.c"
+    "${SOURCE_PATH}/src/filter/kaleid0sc0pe/sse_mathfun.h"
+)
+if("opengl" IN_LIST FEATURES)
+    list(APPEND copyright_files "${SOURCE_PATH}/src/filter/shadert0y/readme")
+endif()
+
+vcpkg_install_copyright(
+    FILE_LIST ${copyright_files}
+    COMMENT "The upstream release includes the GPL-2.0 text in COPYING, while individual plugins are licensed under GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later, LGPL-3.0-or-later, Zlib (in kaleid0sc0pe), and (when the opengl feature is enabled) GPL-2.0-only (shadert0y). The full GPL-3.0, LGPL-2.1, and LGPL-3.0 license texts are not included in the upstream release and can be obtained from https://www.gnu.org/licenses/gpl-3.0.txt, https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt, and https://www.gnu.org/licenses/lgpl-3.0.txt."
+)

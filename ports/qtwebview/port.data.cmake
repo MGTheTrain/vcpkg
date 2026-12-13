@@ -1,3 +1,3 @@
-set(qtwebview_HASH "d540992f2048842988e9db73da62fa796f08e8468a688e49bdbcba983519448115ab284d00bbff58544f699494c66ad9c0a92d10e1a2e8e2145158e7ff0226b3")
-set(qtwebview_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtwebview-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtwebview-everywhere-src-6.10.2.tar.xz")
-set(qtwebview_FILENAME "qtwebview-everywhere-src-6.10.2.tar.xz")
+set(qtwebview_HASH "f7d0ce8a77e7114e1d903473f5bee171f05c83f2b18d64e8c932d73cca0163f726f325a18e4324ea0cba36557a6c27685e304352d2a4482d23ce746036a11ea5")
+set(qtwebview_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtwebview-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtwebview-everywhere-src-6.12.1.tar.xz")
+set(qtwebview_FILENAME "qtwebview-everywhere-src-6.12.1.tar.xz")

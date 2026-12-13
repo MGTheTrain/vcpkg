@@ -1,8 +1,8 @@
 {
   "name": "qtmultimedia",
-  "version": "6.10.2",
+  "version": "6.12.1",
   "description": "Qt Multimedia is an add-on module that provides a rich set of QML types and C++ classes to handle multimedia content.",
-  "homepage": "https://www.qt.io/",
+  "homepage": "https://www.qt.io",
   "license": null,
   "dependencies": [
     {
@@ -11,16 +11,25 @@
       "features": [
         "concurrent",
         "gui",
-        "network"
+        "network",
+        "thread"
       ]
     },
     {
       "name": "qtshadertools",
       "default-features": false
+    },
+    {
+      "name": "vcpkg-qt-android-gradle",
+      "host": true,
+      "platform": "android"
     }
   ],
   "default-features": [
-    "ffmpeg",
+    {
+      "name": "ffmpeg",
+      "platform": "!emscripten"
+    },
     {
       "name": "pipewire",
       "platform": "linux"
@@ -34,13 +43,13 @@
   "features": {
     "ffmpeg": {
       "description": "Build with ffmpeg",
+      "supports": "!emscripten",
       "dependencies": [
         {
           "name": "ffmpeg",
           "default-features": false,
           "features": [
             "avcodec",
-            "avdevice",
             "avformat",
             "swresample",
             "swscale"

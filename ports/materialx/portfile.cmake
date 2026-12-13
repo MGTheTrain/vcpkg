@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO AcademySoftwareFoundation/MaterialX
     REF "v${VERSION}"
-    SHA512 ca743e619f51bddd67419c79a31e9fb92dd7883e8c182897c1d8cea2e5dc51cddf13ac8cc798cfa0f022dacf4fd77881aefc24f3184f8b7273651ba55c7df400
+    SHA512 deeb47454354c683a57ae802937fff8427ac93562e581bcbad5a0cbd7b0e62451ae8314bac6a7a9fdf379a170261b3169659019364030f86d5530e1fef01ac66
     HEAD_REF main
 )
 
@@ -13,7 +13,7 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
         osl-generator  MATERIALX_BUILD_GEN_OSL
         render         MATERIALX_BUILD_RENDER
 )
-if ((VCPKG_TARGET_IS_ANDROID OR VCPKG_TARGET_IS_LINUX) AND MATERIALX_BUILD_RENDER)
+if (VCPKG_TARGET_IS_LINUX AND MATERIALX_BUILD_RENDER)
     message(WARNING "${PORT} currently requires the following libraries from the system package manager:\n    libx11-dev\n\nThese can be installed on Ubuntu systems via apt-get install libx11-dev.")
 endif()
 
@@ -54,7 +54,7 @@ file(REMOVE_RECURSE
     "${CURRENT_PACKAGES_DIR}/debug/include"
 
     # MaterialXGenShader explicitely install resources
-    "${CURRENT_PACKAGES_DIR}/include/MaterialXRender/External/OpenImageIO" 
+    "${CURRENT_PACKAGES_DIR}/include/MaterialXRender/External/OpenImageIO"
 
     # Based on how OSL does it, it could be that those `.mdl` source would be better located inside `libraries/pbrlib/genmdl/**`
     # But it seems that they are instead installed into `libraries/mdl`

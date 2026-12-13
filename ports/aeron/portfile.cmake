@@ -6,11 +6,12 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO aeron-io/aeron
     REF "${VERSION}"
-    SHA512 aacd14611acfff3f4890541fbd1f3cdb8b396d86a4e9fb2eb1f4f1a72c9fbe546d2b479ee86b4fe5900b5f3acf6e29d9916364efbe98255baa9cd6c429b057cb
+    SHA512 556ec4832e18c07d75a18be1beafcf34c2ff34b5dd27d84f52f918b1adc2ffa62449a556c97bfa7c6f5e96d1ea6103ba47cb76d09040ddc2cda2b6954dcb209f
     HEAD_REF master
     PATCHES
         patches/add-libuuid-vcpkg-support.patch
         patches/fix-static-crt-linkage.patch
+        patches/fix-library-linkage.patch
 )
 
 # Set archive option based on feature
@@ -25,6 +26,7 @@ vcpkg_cmake_configure(
     OPTIONS
         -DAERON_INSTALL_TARGETS=ON
         -DAERON_TESTS=OFF
+        -DAERON_BUILD_DOCUMENTATION=OFF
         -DAERON_BUILD_SAMPLES=OFF
         -DBUILD_AERON_ARCHIVE_API=${BUILD_ARCHIVE}
 )
@@ -33,26 +35,8 @@ vcpkg_cmake_install()
 
 vcpkg_cmake_config_fixup(CONFIG_PATH lib/cmake/aeron)
 
-# Aeron always builds both static and shared libraries regardless of VCPKG_LIBRARY_LINKAGE.
-# Handle the shared library artifacts based on linkage type.
-if(VCPKG_LIBRARY_LINKAGE STREQUAL "static")
-    # For static builds, remove shared library artifacts (DLLs, SOs, DYLIBs and their import libs)
-    file(REMOVE
-        "${CURRENT_PACKAGES_DIR}/lib/aeron.dll"
-        "${CURRENT_PACKAGES_DIR}/lib/aeron_client_shared.dll"
-        "${CURRENT_PACKAGES_DIR}/lib/aeron_driver.dll"
-        "${CURRENT_PACKAGES_DIR}/lib/aeron.lib"
-        "${CURRENT_PACKAGES_DIR}/lib/aeron_client_shared.lib"
-        "${CURRENT_PACKAGES_DIR}/lib/aeron_driver.lib"
-        "${CURRENT_PACKAGES_DIR}/debug/lib/aeron.dll"
-        "${CURRENT_PACKAGES_DIR}/debug/lib/aeron_client_shared.dll"
-        "${CURRENT_PACKAGES_DIR}/debug/lib/aeron_driver.dll"
-        "${CURRENT_PACKAGES_DIR}/debug/lib/aeron.lib"
-        "${CURRENT_PACKAGES_DIR}/debug/lib/aeron_client_shared.lib"
-        "${CURRENT_PACKAGES_DIR}/debug/lib/aeron_driver.lib"
-    )
-else()
-    # For dynamic builds, move DLLs from lib to bin
+# Aeron installs DLLs into lib; move them to bin
+if(NOT VCPKG_LIBRARY_LINKAGE STREQUAL "static")
     file(MAKE_DIRECTORY "${CURRENT_PACKAGES_DIR}/bin" "${CURRENT_PACKAGES_DIR}/debug/bin")
     file(GLOB RELEASE_DLLS "${CURRENT_PACKAGES_DIR}/lib/*.dll")
     file(GLOB DEBUG_DLLS "${CURRENT_PACKAGES_DIR}/debug/lib/*.dll")

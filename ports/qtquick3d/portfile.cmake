@@ -16,13 +16,29 @@ INVERTED_FEATURES
     "assimp"  CMAKE_DISABLE_FIND_PACKAGE_WrapQuick3DAssimp
     )
 
+if("openxr" IN_LIST FEATURES)
+    list(APPEND FEATURE_OPTIONS -DINPUT_openxr=system)
+else()
+    list(APPEND FEATURE_OPTIONS -DINPUT_openxr=no -DCMAKE_DISABLE_FIND_PACKAGE_WrapSystemOpenXR=ON)
+endif()
+
 if("assimp" IN_LIST FEATURES)
     list(APPEND FEATURE_OPTIONS -DINPUT_quick3d_assimp=system -DTEST_quick3d_assimp=ON)
 else()
     list(APPEND FEATURE_OPTIONS -DINPUT_quick3d_assimp=no)
 endif()
 
-set(TOOL_NAMES balsam balsamui meshdebug shadergen instancer materialeditor shapegen lightmapviewer)
+set(TOOL_NAMES
+      balsam
+      balsamui
+      instancer
+      lightmapviewer
+      materialeditor
+      meshdebug
+      particleshadergen
+      shadergen
+      shapegen
+)
 
 qt_install_submodule(PATCHES    ${${PORT}_PATCHES}
                      TOOL_NAMES ${TOOL_NAMES}

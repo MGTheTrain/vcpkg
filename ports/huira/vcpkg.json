@@ -1,6 +1,7 @@
 {
   "name": "huira",
-  "version": "0.9.2",
+  "version": "0.9.9",
+  "port-version": 1,
   "description": "A library for space rendering, LiDAR simulation, and solar radiation pressure modeling.",
   "homepage": "https://github.com/huira-render/huira",
   "documentation": "https://docs.huira.space",
@@ -15,14 +16,20 @@
       "default-features": false,
       "features": [
         "geometry-instance",
+        "geometry-point",
         "geometry-triangle",
-        "ray-packets",
+        "ray-mask",
         "tasking-tbb"
       ]
     },
     "fftw3",
     "glm",
-    "libjpeg-turbo",
+    {
+      "name": "libjpeg-turbo",
+      "features": [
+        "turbojpeg"
+      ]
+    },
     "libpng",
     "tbb",
     {
@@ -46,7 +53,8 @@
           "name": "curl",
           "default-features": false
         },
-        "indicators"
+        "indicators",
+        "tclap"
       ]
     }
   }

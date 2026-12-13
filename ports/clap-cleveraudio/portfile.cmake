@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO free-audio/clap
     REF "${VERSION}"
-    SHA512 e99b20a8f8aeba9493d6d6110012a9147bb5facfdf78fce3d7ef4bfd2a16abba1b9e8b1ae55667eba9f11576d2b54d5391b972a09e52a3334ede81fe84ce22e8
+    SHA512 f872baaa62fc1e593b4b7992711159e20a4502ba1b87b91b0fe71da2f396716ae4b556ba8fe8e466ca1927507fa7e943babab5b5f30f0a6145c1554c03e817c8
     HEAD_REF main
 )
 

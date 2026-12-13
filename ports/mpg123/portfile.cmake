@@ -3,10 +3,10 @@ vcpkg_from_sourceforge(
     REPO mpg123/mpg123
     REF "${VERSION}"
     FILENAME "mpg123-${VERSION}.tar.bz2"
-    SHA512 9b7aa93b692132da7eb8dcfef12ce91bf66bf8475af50e9c57d7b80225f96c0e74264e518e558371af1f4cf6d2afda5b3dfc844949fd747db7ac7c44d0e9f6ad
+    SHA512 d821f0ee0954ef2ad0d0d275b738fb61b7a3f3d53727ac0f372633ef685c1e6d01cf30289faa5073d8ca2762a3a2b3e6ee3b783aa3a975ad72e88dfbff0fc475
     PATCHES
-        have-fpu.diff
-        pkgconfig.diff
+        pkgconfig.patch
+        windows-library-names.patch
 )
 
 if(VCPKG_TARGET_IS_WINDOWS AND NOT VCPKG_TARGET_IS_MINGW)

@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO SanderMertens/flecs
     REF "v${VERSION}"
-    SHA512 6bd3ffb4b008b7ed83baedc87b2a55ced6b93072d930c5cd751a324a39154b9edf89331546f2587daf87d3eef471cf9c3ba1c9cf58f94c3d69d6ee2248081598
+    SHA512 875afea913247fe40a812bfd570e9091280e356f760e57d9aa02d93af1478e307650f5c4fcaf7938eec729b46aa82d9f845d5591a3b3956f9c70a087349e7a69
     HEAD_REF master
 )
 
@@ -35,4 +35,12 @@ file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_D
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
 
-vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE")
+vcpkg_install_copyright(
+    FILE_LIST "${SOURCE_PATH}/LICENSE"
+    COMMENT [[
+Beyond the main MIT LICENSE, some compiled sources bundle third-party notices:
+  src/addons/http/http.c        EmbeddableWebServer (BSD-2-Clause)
+  src/datastructures/hash.c     wyhash (Unlicense / public domain)
+  src/datastructures/strbuf.c   stm32tpl float formatting (Anton B. Gusev)
+]]
+)

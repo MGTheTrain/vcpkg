@@ -13,7 +13,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO xkbcommon/libxkbcommon
     REF "xkbcommon-${VERSION}"
-    SHA512  454fbb2861405ca957d64035e924c1bbb7d43db7867903963fc053b7ecb64a8fba89a21cc8ac18ebeec9b61ae0789fb88c52521a850dc371857f28b08e80167b
+    SHA512 e7b17bf1ad7d1ad89df8dc29266c880ea4ae2aa129210c841a137827134547e2cea7034435bfcd8334f102c8042293928a191e91944e0327665b8388bc9556bd
     HEAD_REF master
     PATCHES
         disable-test.patch
@@ -30,7 +30,11 @@ vcpkg_add_to_path(PREPEND "${BISON_DIR}")
 
 set(OPTIONS "")
 if(VCPKG_TARGET_IS_WINDOWS)
-    set(OPTIONS -Denable-xkbregistry=false)
+    list(APPEND OPTIONS -Denable-xkbregistry=false)
+endif()
+if(VCPKG_TARGET_IS_LINUX)
+    list(APPEND OPTIONS -Dxkb-config-root=/usr/share/X11/xkb)
+    list(APPEND OPTIONS -Dx-locale-root=/usr/share/X11/locale)
 endif()
 
 vcpkg_configure_meson(

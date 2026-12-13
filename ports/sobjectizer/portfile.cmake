@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO stiffstream/sobjectizer
     REF "v${VERSION}"
-    SHA512 03cda1a58a0d2b643bfeb721de385715341bc9864c0ed397345e8c9b2627e1434ba6c02bf68966271886562f0be357e89d398ec6e8b97b0523e0bcdde714e8fb
+    SHA512 6a3119c140b6266cd10c63f10be42844efe6beda56c953ac33576743ffa36c75e0e38664b64bd8218794a419cfd49e382332c364ef0f548218dddcbfd8caf07a
 )
 
 string(COMPARE EQUAL "${VCPKG_LIBRARY_LINKAGE}" "static" SOBJECTIZER_BUILD_STATIC )
@@ -17,9 +17,12 @@ vcpkg_cmake_configure(
 
 vcpkg_cmake_install()
 
+if(VCPKG_LIBRARY_LINKAGE STREQUAL "static")
+    vcpkg_replace_string("${CURRENT_PACKAGES_DIR}/include/so_5/declspec.hpp" "defined( SO_5_STATIC_LIB )" "1")
+endif()
+
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
 
 vcpkg_cmake_config_fixup(CONFIG_PATH lib/cmake/sobjectizer)
 
 file(INSTALL "${SOURCE_PATH}/LICENSE" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}" RENAME copyright)
-

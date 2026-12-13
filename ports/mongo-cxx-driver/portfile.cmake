@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO mongodb/mongo-cxx-driver
     REF "r${VERSION}"
-    SHA512 8a7c7d37120e97a8aafca5fea986b4e98e062466df7006ee311bb79bf0b16016a3d6070e18beffc236b145dfa86d5968aa66f5c4b8e6f0ba5683d960c695006f
+    SHA512 b568912cf04325f11d42261eb87ace129c2555775860d0760b8e893bf4c93b1786271ef83d1a639664718063723c4417b1cd0acb7761159f57eb4ab67865a7f7
     HEAD_REF master
     PATCHES
         fix-dependencies.patch

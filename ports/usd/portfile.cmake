@@ -4,8 +4,10 @@ set(VCPKG_POLICY_DLLS_WITHOUT_LIBS enabled)
 # Proper support for a true static usd build is left as a future port improvement.
 vcpkg_check_linkage(ONLY_DYNAMIC_LIBRARY)
 
-# zero-pad version components to two digits
+# zero-pad date version components to two digits
 string(REPLACE "." ";" version_components ${VERSION})
+list(GET version_components -1 patch_version_component)
+list(POP_BACK version_components)
 foreach(component IN LISTS version_components)
     string(LENGTH ${component} component_length)
     if(component_length LESS 2)
@@ -14,13 +16,14 @@ foreach(component IN LISTS version_components)
         list(APPEND USD_VERSION "${component}")
     endif()
 endforeach()
+list(APPEND USD_VERSION "${patch_version_component}")
 string(JOIN "." USD_VERSION ${USD_VERSION})
 
 vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO PixarAnimationStudios/OpenUSD
     REF "v${USD_VERSION}"
-    SHA512 3d5dae46c7ae096501dc51b373ba05c8603a1cf16e5054728d41d0c2970b59ce3ee5ec83e1c575b92482bc8cf2c59643df093a9e7aa82bcdd53dada05292720d
+    SHA512 515911bb5dcd18511115855ba10dc0578cfd2104e124bd838c9cb5727901d1188ed5ee215ac9e5a47cfef62a178aeb6972e6a7e3d15bb9d166454830e8ddcca0
     HEAD_REF release
     PATCHES
         003-fix-dep.patch
@@ -34,8 +37,6 @@ vcpkg_from_github(
 # Changes accompanying 003-fix-dep.patch
 file(REMOVE
     "${SOURCE_PATH}/cmake/modules/FindOpenColorIO.cmake"
-    "${SOURCE_PATH}/pxr/imaging/hgiVulkan/vk_mem_alloc.cpp"
-    "${SOURCE_PATH}/pxr/imaging/hgiVulkan/vk_mem_alloc.h"
 )
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
@@ -69,7 +70,12 @@ vcpkg_cmake_configure(
 
         -DPXR_ENABLE_PYTHON_SUPPORT:BOOL=OFF
         -DPXR_USE_DEBUG_PYTHON:BOOL=OFF
+
+        # USD never includes GNUInstallDirs, but its install rules use these.
+        -DCMAKE_INSTALL_BINDIR:STRING=bin
+        -DCMAKE_INSTALL_LIBDIR:STRING=lib
     MAYBE_UNUSED_VARIABLES
+        PXR_ENABLE_PTEX_SUPPORT
         PXR_USE_PYTHON_3
         PYTHON_EXECUTABLE
 )
@@ -84,7 +90,6 @@ if(NOT DEFINED VCPKG_BUILD_TYPE OR VCPKG_BUILD_TYPE STREQUAL "debug")
         )
     foreach(debug_target IN LISTS debug_targets)
         file(READ "${debug_target}" contents)
-        string(REPLACE "\${_IMPORT_PREFIX}/usd" "\${_IMPORT_PREFIX}/debug/usd" contents "${contents}")
         string(REPLACE "\${_IMPORT_PREFIX}/plugin" "\${_IMPORT_PREFIX}/debug/plugin" contents "${contents}")
         file(WRITE "${debug_target}" "${contents}")
     endforeach()
@@ -121,14 +126,9 @@ if(VCPKG_TARGET_IS_WINDOWS)
       file_replace_regex(${CURRENT_PACKAGES_DIR}/share/pxr/pxrTargets-debug.cmake "debug/lib/([a-zA-Z0-9_]+)\\.dll" "debug/bin/\\1.dll")
     endif()
     file_replace_regex(${CURRENT_PACKAGES_DIR}/share/pxr/pxrTargets-release.cmake "lib/([a-zA-Z0-9_]+)\\.dll" "bin/\\1.dll")
-
-    # fix plugInfo.json for runtime
-    file(GLOB_RECURSE PLUGINFO_FILES ${CURRENT_PACKAGES_DIR}/lib/usd/*/resources/plugInfo.json)
-    file(GLOB_RECURSE PLUGINFO_FILES_DEBUG ${CURRENT_PACKAGES_DIR}/debug/lib/usd/*/resources/plugInfo.json)
-    foreach(PLUGINFO ${PLUGINFO_FILES} ${PLUGINFO_FILES_DEBUG})
-        file_replace_regex(${PLUGINFO} [=["LibraryPath": "../../([a-zA-Z0-9_]+).dll"]=] [=["LibraryPath": "../../../bin/\1.dll"]=])
-    endforeach()
 endif()
 
 # Handle copyright
 vcpkg_install_copyright(FILE_LIST ${SOURCE_PATH}/LICENSE.txt)
+
+file(INSTALL "${CMAKE_CURRENT_LIST_DIR}/usage" DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}")

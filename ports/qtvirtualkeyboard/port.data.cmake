@@ -1,3 +1,3 @@
-set(qtvirtualkeyboard_HASH "09b4c786e4a2e5a9283af8fe03ff185aa9c7805cb98ec301ca74513bbe37d826f7b1df6b8c1887b95a862cd99bb459819b68d23412cb7f5d02457ffc939fe583")
-set(qtvirtualkeyboard_URL "https://download.qt.io/archive/qt/6.10/6.10.2/submodules/qtvirtualkeyboard-everywhere-src-6.10.2.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.10/6.10.2/submodules/qtvirtualkeyboard-everywhere-src-6.10.2.tar.xz")
-set(qtvirtualkeyboard_FILENAME "qtvirtualkeyboard-everywhere-src-6.10.2.tar.xz")
+set(qtvirtualkeyboard_HASH "561b78eddc38741172d3dd7fdbd331fe6f029b72ac2e112550acad22ec2950ec5cce4f2b8f492d396a2507148c918bc560747f0b58f84a849c78b1af0f08ac4b")
+set(qtvirtualkeyboard_URL "https://download.qt.io/archive/qt/6.12/6.12.1/submodules/qtvirtualkeyboard-everywhere-src-6.12.1.tar.xz;https://mirrors.ocf.berkeley.edu/qt/archive/qt/6.12/6.12.1/submodules/qtvirtualkeyboard-everywhere-src-6.12.1.tar.xz")
+set(qtvirtualkeyboard_FILENAME "qtvirtualkeyboard-everywhere-src-6.12.1.tar.xz")

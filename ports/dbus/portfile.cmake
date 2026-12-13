@@ -1,12 +1,12 @@
 vcpkg_check_linkage(ONLY_DYNAMIC_LIBRARY)
 
 vcpkg_from_gitlab(
-    GITLAB_URL https://gitlab.freedesktop.org/
+    GITLAB_URL https://gitlab.freedesktop.org
     OUT_SOURCE_PATH SOURCE_PATH
     REPO dbus/dbus
     REF "dbus-${VERSION}"
-    SHA512 8ad3ab55bf6e2bbe6ff871302c2840c0cb82b4ec785b05f146c577ca1e931825084012ac90251e28c30e44d111e5ca5711b29349f4f0e68a09ba49392e63ac89
-    HEAD_REF master
+    SHA512 f8f7c784c6988e7a7e7a4083bcfb693bbf07d9324588cf3a9f393dfbb22ffb9d2e88301d19e40fcde4c8e9bdda66af97370178dce08643aed42032a6a143cbd6
+    HEAD_REF main
     PATCHES
         cmake.dep.patch
         pkgconfig.patch
@@ -14,6 +14,7 @@ vcpkg_from_gitlab(
         libsystemd.patch
         remove-path.patch
         remove-var-lib-dbus-creation.patch
+        session-socket-dir.diff
 )
 
 vcpkg_check_features(OUT_FEATURE_OPTIONS options
@@ -22,6 +23,12 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS options
         x11     DBUS_BUILD_X11
         x11     CMAKE_REQUIRE_FIND_PACKAGE_X11
 )
+
+if(NOT VCPKG_TARGET_IS_WINDOWS)
+    # Without this change, the library hardcodes vcpkg's package staging directory.
+    # Change to the expected system location.
+    list(APPEND options "-DDBUS_RUNSTATEDIR=/run")
+endif()
 
 unset(ENV{DBUSDIR})
 
